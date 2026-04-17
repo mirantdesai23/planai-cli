@@ -1,0 +1,29 @@
+{
+  "name": "planai",
+  "version": "0.1.2",
+  "description": "PlanAI knowledge sync CLI",
+  "license": "MIT",
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mirantdesai23/planai-cli.git"
+  },
+  "homepage": "https://github.com/mirantdesai23/planai-cli#readme",
+  "bugs": {
+    "url": "https://github.com/mirantdesai23/planai-cli/issues"
+  },
+  "bin": {
+    "planai": "./bin/planai.js"
+  },
+  "files": [
+    "lib/sync.js",
+    "bin/planai.js",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node ./bin/planai.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
