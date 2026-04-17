@@ -1,61 +1,56 @@
 # planai
 
-`planai` is a lightweight CLI for syncing local knowledge files into PlanAI.
+`planai` is the CLI for logging into PlanAI and syncing local files into the remote knowledge area.
 
-## Usage
+## Install
+
+```bash
+npm install -g planai
+```
+
+## Quick Start
 
 ```bash
 planai login
-planai sync --dir ./knowledge --folder "Market Research"
+planai sync --dir ./docs --folder "Market Research"
 ```
 
-For non-technical users, the normal flow is:
+## Commands
+
+### `planai login`
+
+Opens the browser, completes the PlanAI sign-in flow, and stores the sync token locally.
+
+### `planai sync`
+
+Syncs local files from `--dir` into the remote knowledge folder selected by `--folder`.
+
+Examples:
 
 ```bash
-planai login
-planai sync --dir ./knowledge --folder "Market Research"
+planai sync --dir ./docs
+planai sync --dir ./docs --folder "Market Research"
+planai sync --dir ./reports --folder "Financials"
 ```
 
-`planai login` stores the token locally. After that, `planai sync` sends local files to the remote `/knowledge` flow.
-
-```bash
-planai login
-```
-
-## Login
-
-Use `planai login` once to open the browser and authorize the CLI:
-
-```bash
-planai login
-```
-
-The browser sign-in completes the handshake, and the CLI stores the issued sync token locally.
-
-After that, sync is just:
-
-```bash
-planai sync --dir ./knowledge --folder "Market Research"
-```
+If `--folder` is omitted, files sync to the top level of the knowledge area.
 
 ## Config
 
 The CLI reads defaults from `~/.planai/config.json`.
 
-You can also manage them directly if you want to override the endpoint or owner email:
+You can set a default endpoint and owner email if needed:
 
 ```bash
 planai config set --endpoint https://your-planai-domain.com --ownerEmail user@example.com
 ```
 
-Then use the simple sync command:
+## Environment
 
-```bash
-planai sync --dir ./knowledge --folder "Market Research"
-```
+Set `PLANAI_SYNC_TOKEN` on the server to allow token-based sync calls.
 
-## Server config
+Set `PLANAI_ENDPOINT` locally if you want to override the default server URL.
 
-Set `PLANAI_SYNC_TOKEN` on the PlanAI server to enable token-based sync calls from the CLI.
+## Repository
 
-If you run the sync from the dashboard, the logged-in NextAuth session is used instead.
+Source: https://github.com/mirantdesai23/planai-cli
